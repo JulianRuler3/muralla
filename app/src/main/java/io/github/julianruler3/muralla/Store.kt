@@ -25,6 +25,7 @@ object Store {
     fun blockOtherBrowsers(ctx: Context) = prefs(ctx).getBoolean("block_browsers", true)
     fun blockInstalls(ctx: Context) = prefs(ctx).getBoolean("block_installs", false)
     fun familyDns(ctx: Context) = prefs(ctx).getBoolean("family_dns", true)
+    fun allowVpn(ctx: Context) = prefs(ctx).getBoolean("allow_vpn", true)
 
     fun extraDomains(ctx: Context) = lines(prefs(ctx).getString("extra_domains", "") ?: "")
     fun allowDomains(ctx: Context) = lines(prefs(ctx).getString("allow_domains", "") ?: "")
@@ -40,6 +41,7 @@ object Store {
         blockBrowsers: Boolean,
         blockInstalls: Boolean,
         familyDns: Boolean,
+        allowVpn: Boolean,
         extraDomains: String,
         allowDomains: String,
         extraPhrases: String,
@@ -48,6 +50,7 @@ object Store {
             .putBoolean("block_browsers", blockBrowsers)
             .putBoolean("block_installs", blockInstalls)
             .putBoolean("family_dns", familyDns)
+            .putBoolean("allow_vpn", allowVpn)
             .putString("extra_domains", extraDomains)
             .putString("allow_domains", allowDomains)
             .putString("extra_phrases", extraPhrases)

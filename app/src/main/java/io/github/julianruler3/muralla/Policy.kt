@@ -30,7 +30,6 @@ object Policy {
     private val RESTRICTIONS = listOf(
         UserManager.DISALLOW_SAFE_BOOT,
         UserManager.DISALLOW_FACTORY_RESET,
-        UserManager.DISALLOW_CONFIG_VPN,
         UserManager.DISALLOW_CONFIG_PRIVATE_DNS,
         UserManager.DISALLOW_DEBUGGING_FEATURES,
         UserManager.DISALLOW_ADD_USER,
@@ -76,6 +75,13 @@ object Policy {
         safe("install apps") {
             if (Store.blockInstalls(ctx)) dpm.addUserRestriction(admin, UserManager.DISALLOW_INSTALL_APPS)
             else dpm.clearUserRestriction(admin, UserManager.DISALLOW_INSTALL_APPS)
+        }
+
+        // VPN: permitida o no según los ajustes. El filtro por pantalla y las reglas de Chrome
+        // siguen funcionando con VPN; solo el DNS familiar deja de aplicarse mientras está activa.
+        safe("vpn") {
+            if (Store.allowVpn(ctx)) dpm.clearUserRestriction(admin, UserManager.DISALLOW_CONFIG_VPN)
+            else dpm.addUserRestriction(admin, UserManager.DISALLOW_CONFIG_VPN)
         }
 
         safe("uninstall") { dpm.setUninstallBlocked(admin, ctx.packageName, true) }
@@ -132,7 +138,7 @@ object Policy {
         if (!isOwner(ctx)) return
         val dpm = dpm(ctx)
         val admin = admin(ctx)
-        for (r in RESTRICTIONS + UserManager.DISALLOW_INSTALL_APPS) {
+        for (r in RESTRICTIONS + UserManager.DISALLOW_INSTALL_APPS + UserManager.DISALLOW_CONFIG_VPN) {
             safe("clear $r") { dpm.clearUserRestriction(admin, r) }
         }
         val suspended = Store.suspended(ctx)

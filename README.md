@@ -13,7 +13,10 @@ Android 10 o superior.
   sin modo incógnito y sin «DNS seguro» propio.
 - **Solo Chrome** (opcional): suspende los demás navegadores.
 - **DNS familiar** (opcional): `family.adguard-dns.com` para todo el móvil, sin poder cambiarlo.
-- **Cierra las salidas**: sin VPN, sin modo seguro, sin restablecer desde Ajustes, sin opciones de
+- **VPN permitida** (opcional): se puede usar VPN y todo sigue filtrando (lectura de pantalla,
+  reglas de Chrome, TikTok). Solo el DNS familiar no actúa mientras la VPN está encendida.
+  Si se desmarca la opción, se prohíben las VPN.
+- **Cierra las salidas**: sin modo seguro, sin restablecer desde Ajustes, sin opciones de
   desarrollador, sin segundo espacio y sin poder desinstalar Muralla.
 - Si alguien apaga la accesibilidad, Muralla la vuelve a encender sola.
 

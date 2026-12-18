@@ -131,6 +131,7 @@ class MainActivity : Activity() {
         val browsers = check("Solo Chrome (bloquear los demás navegadores)", Store.blockOtherBrowsers(this))
         val installs = check("Bloquear la instalación de apps", Store.blockInstalls(this))
         val dns = check("Filtro DNS familiar (AdGuard)", Store.familyDns(this))
+        val vpn = check("Permitir VPN (el resto del filtro sigue activo)", Store.allowVpn(this))
 
         label("Webs bloqueadas además de TikTok (una por línea)")
         val extra = multiline(Store.rawExtraDomains(this), "ejemplo.com")
@@ -141,7 +142,7 @@ class MainActivity : Activity() {
 
         button("Guardar y aplicar") {
             Store.saveSettings(
-                this, browsers.isChecked, installs.isChecked, dns.isChecked,
+                this, browsers.isChecked, installs.isChecked, dns.isChecked, vpn.isChecked,
                 extra.text.toString(), allow.text.toString(), phrases.text.toString(),
             )
             Policy.apply(this)
